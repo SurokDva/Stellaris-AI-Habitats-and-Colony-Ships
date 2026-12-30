@@ -1,0 +1,25 @@
+# AI Colony Ships 0.1, by DeMinimus. Claude-assisted. Stellaris 4.6.2.
+# The game's economic category of the colony ships (00_common_categories.txt), word for word but without its line "ai_use_parent_for_resources_upkeep = { energy }".
+# With that line the AI builds hardly any colony ship while its energy upkeep, armies left out, is 94.3% or more of its energy income, however much energy it has in store. Without it the upkeep of these ships
+# comes out of an entry of their own (pp_hcs_energy_upkeep_colonies in common/ai_budget/~~pp_hcs_colony_budgets.txt), as that of the armies does in the game.
+# Script cannot switch a category: with the switch pp_hcs_off_ships that entry goes by a positive energy balance alone.
+colonies = {
+	use_for_ai_budget = yes
+	modifier_category = ship
+
+	triggered_cost_modifier = {
+		key = ship_colonizer
+		use_parent_icon = yes
+		modifier_types = {
+			mult
+			add
+		}
+
+		trigger = {
+			is_scope_valid = yes #When called from ship designer the design is not valid yet.
+			is_ship_class = shipclass_colonizer
+		}
+	}
+
+	parent = ships
+}

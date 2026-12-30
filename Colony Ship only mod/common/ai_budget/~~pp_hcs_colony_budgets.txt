@@ -1,0 +1,413 @@
+# AI Colony Ships 0.1, by DeMinimus. Claude-assisted. Stellaris 4.6.2.
+# Colony ships from the store. The game's AI sets something aside for a colony ship only while its monthly balance of what the ship costs is above zero and energy is left of its income; what lies in store does
+# not count. These six entries add the store. They override nothing: the game's own entries stay, and every ship is paid in full and takes its time.
+# Switch: pp_hcs_off_ships (it stands in pp_hcs_store_covers, common/scripted_triggers/pp_hcs_ship_triggers.txt).
+
+# The energy upkeep of colony ships, apart from the country's pool. A small slice of the energy income: larger in a small economy, so that it holds two ships. Set aside only while a world is planned.
+pp_hcs_energy_upkeep_colonies = {
+	resource = energy
+	type = upkeep
+	category = colonies
+
+	potential = {
+		is_nomadic = no
+		ai_colonize_plans > 0
+		OR = {
+			has_monthly_income = { resource = energy value > 0 }
+			AND = {
+				pp_hcs_store_covers = { RES = energy }
+				pp_hcs_no_colony_ship = yes
+			}
+		}
+	}
+
+	weight = {
+		weight = 0.05
+		modifier = {
+			factor = 0.4
+			resource_revenue_compare = { resource = energy value > 150 }
+		}
+		modifier = {
+			factor = 0.5
+			resource_revenue_compare = { resource = energy value > 400 }
+		}
+	}
+}
+
+# Five twins of the game's own entries for colony ships. They open while the balance is zero or below (the game's entry is shut then) and the store covers it.
+# Twin of food_expenditure_colonies_expand (00_food_budget.txt).
+pp_hcs_food_colonies = {
+	resource = food
+	type = expenditure
+	category = colonies
+
+	potential = {
+		is_nomadic = no
+		pp_hcs_no_colony_ship = yes
+		OR = {
+			country_uses_bio_ships = yes
+			AND = {
+				is_robot_empire = no
+				is_lithoid_empire = no
+				is_infernal_empire = no
+				NOT = {
+					has_origin = origin_synthetic_fertility
+				}
+			}
+			has_origin = origin_tree_of_life
+		}
+		ai_colonize_plans > 0
+		pp_hcs_store_covers = { RES = food }
+		NOT = {
+			has_monthly_income = {
+				resource = food
+				value > 0
+			}
+		}
+	}
+
+	weight = {
+		weight = 2.0
+	}
+
+	desired_min = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base
+			is_hive_empire = no
+		}
+		modifier = {
+			add = @colony_cost_high
+			is_hive_empire = yes
+		}
+		modifier = {
+			add = @colony_cost_high
+			has_origin = origin_tree_of_life
+		}
+		modifier = {
+			add = @colony_cost_base
+			country_uses_bio_ships = yes
+			is_guided_sapience_empire = no
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_low
+			country_uses_bio_ships = yes
+			is_guided_sapience_empire = no
+			is_virtual_empire = yes
+		}
+		modifier = {
+			add = @colony_cost_mid
+			country_uses_bio_ships = yes
+			is_guided_sapience_empire = yes
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_base
+			country_uses_bio_ships = yes
+			is_guided_sapience_empire = yes
+			is_virtual_empire = yes
+		}
+		modifier = {
+			mult = 2
+			country_uses_bio_ships = yes
+		}
+	}
+
+	desired_max = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base_max
+			is_hive_empire = no
+		}
+		modifier = {
+			add = @colony_cost_high_max
+			is_hive_empire = yes
+		}
+		modifier = {
+			add = @colony_cost_high_max
+			has_origin = origin_tree_of_life
+		}
+		modifier = {
+			add = @colony_cost_base_max
+			country_uses_bio_ships = yes
+			is_guided_sapience_empire = no
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_low_max
+			country_uses_bio_ships = yes
+			is_guided_sapience_empire = no
+			is_virtual_empire = yes
+		}
+		modifier = {
+			add = @colony_cost_mid_max
+			country_uses_bio_ships = yes
+			is_guided_sapience_empire = yes
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_base_max
+			country_uses_bio_ships = yes
+			is_guided_sapience_empire = yes
+			is_virtual_empire = yes
+		}
+		modifier = {
+			mult = 2
+			country_uses_bio_ships = yes
+		}
+	}
+}
+
+# Twin of minerals_expenditure_colonies_lithoid_expand (00_minerals_budget.txt).
+pp_hcs_minerals_colonies = {
+	resource = minerals
+	type = expenditure
+	category = colonies
+
+	potential = {
+		is_nomadic = no
+		pp_hcs_no_colony_ship = yes
+		is_robot_empire = no
+		is_lithoid_empire = yes
+		NOT = {
+			has_origin = origin_synthetic_fertility
+		}
+		ai_colonize_plans > 0
+		pp_hcs_store_covers = { RES = minerals }
+		NOT = {
+			has_monthly_income = {
+				resource = minerals
+				value > 0
+			}
+		}
+	}
+
+	weight = {
+		weight = 0.8
+	}
+
+	desired_min = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base
+			is_hive_empire = no
+		}
+		modifier = {
+			add = @colony_cost_high
+			OR = {
+				is_hive_empire = yes
+				has_origin = origin_lithoid
+			}
+		}
+	}
+
+	desired_max = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base_max
+			is_hive_empire = no
+		}
+		modifier = {
+			add = @colony_cost_high_max
+			OR = {
+				is_hive_empire = yes
+				has_origin = origin_lithoid
+			}
+		}
+	}
+}
+
+# Twin of energy_expenditure_colonies_machine (00_energy_budget.txt).
+pp_hcs_energy_colonies = {
+	resource = energy
+	type = expenditure
+	category = colonies
+
+	potential = {
+		is_nomadic = no
+		pp_hcs_no_colony_ship = yes
+		OR = {
+			is_robot_empire = yes
+			has_origin = origin_synthetic_fertility
+		}
+		ai_colonize_plans > 0
+		pp_hcs_store_covers = { RES = energy }
+		NOT = {
+			has_monthly_income = {
+				resource = energy
+				value > 0
+			}
+		}
+	}
+
+	weight = {
+		weight = 0.5
+	}
+
+	desired_min = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base
+			is_gestalt = no
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_mid
+			is_gestalt = no
+			is_virtual_empire = yes
+		}
+		modifier = {
+			add = @colony_cost_high
+			is_gestalt = yes
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_very_high
+			is_gestalt = yes
+			is_virtual_empire = yes
+		}
+	}
+
+	desired_max = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base_max
+			is_gestalt = no
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_mid_max
+			is_gestalt = no
+			is_virtual_empire = yes
+		}
+		modifier = {
+			add = @colony_cost_high_max
+			is_gestalt = yes
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_very_high_max
+			is_gestalt = yes
+			is_virtual_empire = yes
+		}
+	}
+}
+
+# Twin of alloys_expenditure_colonies_expand (01_alloys_budget.txt).
+pp_hcs_alloys_colonies = {
+	resource = alloys
+	type = expenditure
+	category = colonies
+
+	potential = {
+		pp_hcs_from_store = yes
+	}
+
+	weight = {
+		weight = 0.5
+	}
+	desired_min = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base
+			is_guided_sapience_empire = no
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_low
+			is_guided_sapience_empire = no
+			is_virtual_empire = yes
+		}
+		modifier = {
+			add = @colony_cost_mid
+			is_guided_sapience_empire = yes
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_base
+			is_guided_sapience_empire = yes
+			is_virtual_empire = yes
+		}
+		modifier = {
+			mult = 0.5
+			has_origin = origin_tree_of_life
+		}
+		modifier = {
+			mult = 0.5
+			country_uses_bio_ships = yes
+		}
+	}
+
+	desired_max = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base_max
+			is_guided_sapience_empire = no
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_low_max
+			is_guided_sapience_empire = no
+			is_virtual_empire = yes
+		}
+		modifier = {
+			add = @colony_cost_mid_max
+			is_guided_sapience_empire = yes
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_base_max
+			is_guided_sapience_empire = yes
+			is_virtual_empire = yes
+		}
+		modifier = {
+			mult = 0.5
+			has_origin = origin_tree_of_life
+		}
+		modifier = {
+			mult = 0.5
+			country_uses_bio_ships = yes
+		}
+	}
+}
+
+# Twin of consumer_goods_expenditure_colonies_expand (01_consumer_goods_budget.txt).
+pp_hcs_consumer_goods_colonies = {
+	resource = consumer_goods
+	type = expenditure
+	category = colonies
+
+	potential = {
+		is_gestalt = no
+		pp_hcs_from_store = yes
+	}
+
+	weight = {
+		weight = 0.5
+	}
+
+	desired_min = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_low
+			is_virtual_empire = yes
+		}
+	}
+
+	desired_max = {
+		base = 0
+		modifier = {
+			add = @colony_cost_base_max
+			is_virtual_empire = no
+		}
+		modifier = {
+			add = @colony_cost_low_max
+			is_virtual_empire = yes
+		}
+	}
+}
