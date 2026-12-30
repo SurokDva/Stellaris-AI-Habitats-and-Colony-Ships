@@ -1,0 +1,6 @@
+# AI Habitats and Colony Ships 0.1, by DeMinimus. Claude-assisted. Stellaris 4.6.2. This adds to the game's list.
+on_yearly_pulse_country = {
+	events = {
+		pp_hcs.1
+	}
+}

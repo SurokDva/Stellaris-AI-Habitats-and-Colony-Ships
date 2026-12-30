@@ -1,0 +1,94 @@
+# AI Habitats and Colony Ships 0.1, by DeMinimus. Claude-assisted. Stellaris 4.6.2.
+
+# Planet scope: an empty habitat that no longer keeps the AI from building another. The flag comes from the yearly event pp_hcs.1.
+pp_hcs_passed = {
+	has_planet_flag = pp_hcs_old
+	NOT = { has_global_flag = pp_hcs_off_empty }
+}
+
+# Country scope: habitats may stand beside an outpost.
+pp_hcs_outposts = {
+	NOT = { has_global_flag = pp_hcs_off_outposts }
+}
+
+# Country scope: what is in store of $RES$ covers the present monthly loss for eleven years or more.
+pp_hcs_store_covers = {
+	NOT = { has_global_flag = pp_hcs_off_ships }
+	OR = {
+		AND = {
+			has_resource = { type = $RES$ amount > 10000 }
+			resource_income_compare = { resource = $RES$ value > -75 }
+		}
+		AND = {
+			has_resource = { type = $RES$ amount > 20000 }
+			resource_income_compare = { resource = $RES$ value > -150 }
+		}
+		AND = {
+			has_resource = { type = $RES$ amount > 40000 }
+			resource_income_compare = { resource = $RES$ value > -300 }
+		}
+	}
+}
+
+# Country scope: no finished colony ship waits or is on its way. Script cannot see ships on order.
+pp_hcs_no_colony_ship = {
+	NOT = {
+		any_owned_ship = { is_ship_class = shipclass_colonizer }
+	}
+}
+
+# Country scope: the balance of what the colony ship costs (food, minerals or energy) is zero or below, so the game's own budgets are shut, and the store covers it. For alloys and consumer goods.
+pp_hcs_from_store = {
+	is_nomadic = no
+	pp_hcs_no_colony_ship = yes
+	is_infernal_empire = no
+	OR = {
+		is_at_war = no
+		mid_game_years_passed > 0
+	}
+	ai_colonize_plans > 0
+	OR = {
+		AND = {
+			is_robot_empire = no
+			is_lithoid_empire = no
+			NOT = { has_origin = origin_synthetic_fertility }
+			pp_hcs_store_covers = { RES = food }
+			NOT = {
+				has_monthly_income = {
+					resource = food
+					value > 0
+				}
+			}
+		}
+		AND = {
+			is_robot_empire = no
+			is_lithoid_empire = yes
+			NOT = { has_origin = origin_synthetic_fertility }
+			pp_hcs_store_covers = { RES = minerals }
+			NOT = {
+				has_monthly_income = {
+					resource = minerals
+					value > 0
+				}
+			}
+		}
+		AND = {
+			is_robot_empire = yes
+			NAND = {
+				is_lithoid_empire = no
+				has_resource = { type = food amount > 400 }
+				has_monthly_income = {
+					resource = food
+					value > 0
+				}
+			}
+			pp_hcs_store_covers = { RES = energy }
+			NOT = {
+				has_monthly_income = {
+					resource = energy
+					value > 0
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,36 @@
+namespace = pp_hcs
+
+# AI Habitats and Colony Ships 0.1, by DeMinimus. Claude-assisted. Stellaris 4.6.2.
+#
+# Every 1 January, every AI empire with a habitat within its borders: marks the habitats that have stood empty for more than five years (pp_hcs_look). Only while the empire has a colony younger than ten years:
+# one that settles nothing would hardly use a new habitat.
+country_event = {
+	id = pp_hcs.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = yes
+		is_country_type = default
+		is_nomadic = no
+		NOT = { has_global_flag = pp_hcs_off_empty }
+		any_planet_within_border = { is_planet_class = pc_habitat }
+	}
+
+	immediate = {
+		set_variable = { which = pp_hcs_settles value = 0 }
+		if = {
+			limit = {
+				any_owned_colony = {
+					is_under_colonization = no	# asked first: the age of a colony that still settles writes a line to error.log
+					colony_age_years < 10
+				}
+			}
+			set_variable = { which = pp_hcs_settles value = 1 }
+		}
+		every_planet_within_border = {
+			limit = { is_planet_class = pc_habitat }
+			pp_hcs_look = yes
+		}
+	}
+}

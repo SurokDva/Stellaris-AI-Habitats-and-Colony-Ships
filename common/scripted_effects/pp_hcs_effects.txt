@@ -1,0 +1,28 @@
+# AI Habitats and Colony Ships 0.1, by DeMinimus. Claude-assisted. Stellaris 4.6.2.
+#
+# Planet scope (a habitat), Root = the country within whose borders it lies. Counts the 1 Januaries on which nobody lives there, and marks the habitat from the sixth on (the first comes within a year of
+# the building, so it has stood empty for five full years), as long as the empire still settles worlds (pp_hcs_settles, set by the event). A settled habitat loses both.
+pp_hcs_look = {
+	remove_planet_flag = pp_hcs_old
+	if = {
+		limit = { is_colony = yes }
+		if = {
+			limit = { is_variable_set = pp_hcs_years }
+			clear_variable = pp_hcs_years
+		}
+	}
+	else = {
+		if = {
+			limit = { NOT = { is_variable_set = pp_hcs_years } }
+			set_variable = { which = pp_hcs_years value = 0 }
+		}
+		change_variable = { which = pp_hcs_years value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = pp_hcs_years value > 5 }
+				root = { check_variable = { which = pp_hcs_settles value = 1 } }
+			}
+			set_planet_flag = pp_hcs_old
+		}
+	}
+}
