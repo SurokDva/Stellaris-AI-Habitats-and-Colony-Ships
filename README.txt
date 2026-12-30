@@ -3,6 +3,7 @@ By DeMinimus. Claude-assisted.
 
 Three rules in the game's files often keep its AI from building habitats, or from settling those it has. This mod loosens them, for AI empires only. The AI gets nothing for free: it decides on every habitat and every
 colony ship itself, pays the game's price and waits the game's time.
+Only the colony ships (3), without the two changes to habitats: the folder "Colony Ship only mod" in this mod's GitHub repository. Use one of the two, not both.
 
 WHAT IT CHANGES
 1. Old empty habitats no longer block new ones.
